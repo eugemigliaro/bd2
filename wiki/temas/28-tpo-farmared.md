@@ -1,10 +1,10 @@
-# TPO — FarmaRed
+# TPO FarmaRed: consigna
 
 - Consigna: [P19](../../material/catedra/practica/tpo-farmared.pdf), siete páginas, 2.º cuatrimestre 2026. Texto por página: [P19.txt](../../material/extraido/P19.txt).
 - Datasets: P19A–P19I en [`material/catedra/practica/recursos/`](../../material/catedra/practica/recursos/), con prefijo `tpo-farmared-`.
 - Modalidad: obligatorio y grupal; entrega por link a repositorio GitHub más informe PDF; entorno en GitHub Codespaces. Fecha de entrega a definir por la cátedra. [P19, p. 1]
-- Repositorio entregable: [`../TPO-BD2/`](../TPO-BD2/), remoto [franciscocostaa/TPO-BD2](https://github.com/franciscocostaa/TPO-BD2). Es un git independiente del repo de estudio.
-- Estado: consigna y datos incorporados y auditados. Todavía no se tomaron decisiones de diseño ni hay código.
+
+Este resumen no reemplaza la consigna: antes de implementar o corregir una consulta, leé su enunciado completo en el original. La teoría que aplica está en [persistencia políglota](07-persistencia-poliglota-y-docker.md), [modelado en MongoDB](16-mongodb-modelado.md), [agregaciones y vistas](18-mongodb-agregaciones-y-vistas.md) y [Redis](25-clave-valor-y-redis.md). El repositorio del grupo, sus decisiones y el estado de la entrega están en [entregas](../../entregas/README.md#tpo--farmared).
 
 ## Qué hay que construir
 
@@ -12,13 +12,13 @@ Un backoffice para una red de farmacias con al menos **dos motores NoSQL de para
 
 | Dato / caso de uso | Lo que la consigna destaca | Apuntes relacionados |
 |---|---|---|
-| Ventas y detalle | Cabecera con ítems variables; consultas por cliente, farmacéutico y rango de fechas; alto volumen de inserciones. | [Modelado MongoDB](../../wiki/temas/16-mongodb-modelado.md), [Cassandra y CQL](../../wiki/temas/20-cassandra-modelado-y-cql.md) |
-| Stock por lote | Escrituras frecuentes y concurrentes; nunca negativo; prioridad por vencimiento. | [CRUD MongoDB](../../wiki/temas/17-mongodb-consultas-y-crud.md), [consistencia Cassandra](../../wiki/temas/22-cassandra-consistencia-y-digest.md) |
-| Clientes, recetas, farmacéuticos | ABM con baja lógica; historial que recorre cliente–receta–venta–producto. | [NoSQL y CAP](../../wiki/temas/15-nosql-y-cap.md) |
-| Catálogo y proveedores | Pocos cambios, muchas lecturas. | [Modelado MongoDB](../../wiki/temas/16-mongodb-modelado.md) |
-| Reportes | Totales por farmacéutico, rankings, conteos por período. | [Agregaciones MongoDB](../../wiki/temas/18-mongodb-agregaciones-y-vistas.md) |
+| Ventas y detalle | Cabecera con ítems variables; consultas por cliente, farmacéutico y rango de fechas; alto volumen de inserciones. | [Modelado MongoDB](16-mongodb-modelado.md), [Cassandra y CQL](20-cassandra-modelado-y-cql.md) |
+| Stock por lote | Escrituras frecuentes y concurrentes; nunca negativo; prioridad por vencimiento. | [CRUD MongoDB](17-mongodb-consultas-y-crud.md), [consistencia Cassandra](22-cassandra-consistencia-y-digest.md) |
+| Clientes, recetas, farmacéuticos | ABM con baja lógica; historial que recorre cliente–receta–venta–producto. | [NoSQL y CAP](15-nosql-y-cap.md) |
+| Catálogo y proveedores | Pocos cambios, muchas lecturas. | [Modelado MongoDB](16-mongodb-modelado.md) |
+| Reportes | Totales por farmacéutico, rankings, conteos por período. | [Agregaciones MongoDB](18-mongodb-agregaciones-y-vistas.md) |
 
-[P19, p. 5]. Contexto general: [persistencia políglota](../../wiki/temas/07-persistencia-poliglota-y-docker.md).
+[P19, p. 5]. Contexto general: [persistencia políglota](07-persistencia-poliglota-y-docker.md).
 
 ## Requisitos técnicos
 
@@ -47,23 +47,23 @@ Un backoffice para una red de farmacias con al menos **dos motores NoSQL de para
 
 Cada uno va en una función o módulo propio (`q01`–`q15`) documentado con propósito, parámetros, retorno y motor. Los parámetros de 3, 10, 13, 14 y 15 son argumentos, no constantes. [P19, pp. 6–7]
 
-| # | Tipo | Consigna | Estado |
-|---|---|---|---|
-| 1 | Lectura | Productos activos con todos los datos del proveedor. | Pendiente |
-| 2 | Lectura | Ventas “Pendiente” con farmacéutico (nombre, matrícula, sucursal) y total. | Pendiente |
-| 3 | Lectura | Historial de un cliente: ventas y recetas en orden cronológico. | Pendiente |
-| 4 | Agregación | Clientes con más de una receta y su cantidad. | Pendiente |
-| 5 | Agregación | Farmacéuticos activos y ventas de los últimos 60 días sin anuladas, incluidos los que tienen cero. | Pendiente |
-| 6 | Lectura | Recetas de tratamiento prolongado vigentes con próxima dispensa anterior a hoy, con datos del cliente. | Pendiente |
-| 7 | Agregación | Top 5 productos por unidades en ventas “Completada”. | Pendiente |
-| 8 | Lectura | Lotes con menos de 50 unidades, con producto, sucursal y proveedor. | Pendiente |
-| 9 | Lectura | Ventas “Venta libre” con total menor a $5.000, sin anuladas. | Pendiente |
-| 10 | Lectura | Clientes atendidos en una sucursal, a través del farmacéutico de la venta, activo o no. | Pendiente |
-| 11 | Agregación | Vista de ingresos por farmacéutico en el mes actual, solo “Completada”. | Pendiente |
-| 12 | Lectura | Clientes sin ventas en el último año. | Pendiente |
-| 13 | Servicio | ABM de clientes: alta con DNI único, modificación de contacto y cobertura, baja lógica. | Pendiente |
-| 14 | Servicio | Alta de venta “Completada” con validaciones de cliente, farmacéutico, sucursal, productos y receta; total calculado; receta actualizada. | Pendiente |
-| 15 | Servicio | Descuento de stock FEFO en la sucursal del farmacéutico, sin lotes vencidos; si algún ítem no alcanza, no se toca ningún lote. | Pendiente |
+| # | Tipo | Consigna |
+|---|---|---|
+| 1 | Lectura | Productos activos con todos los datos del proveedor. |
+| 2 | Lectura | Ventas “Pendiente” con farmacéutico (nombre, matrícula, sucursal) y total. |
+| 3 | Lectura | Historial de un cliente: ventas y recetas en orden cronológico. |
+| 4 | Agregación | Clientes con más de una receta y su cantidad. |
+| 5 | Agregación | Farmacéuticos activos y ventas de los últimos 60 días sin anuladas, incluidos los que tienen cero. |
+| 6 | Lectura | Recetas de tratamiento prolongado vigentes con próxima dispensa anterior a hoy, con datos del cliente. |
+| 7 | Agregación | Top 5 productos por unidades en ventas “Completada”. |
+| 8 | Lectura | Lotes con menos de 50 unidades, con producto, sucursal y proveedor. |
+| 9 | Lectura | Ventas “Venta libre” con total menor a $5.000, sin anuladas. |
+| 10 | Lectura | Clientes atendidos en una sucursal, a través del farmacéutico de la venta, activo o no. |
+| 11 | Agregación | Vista de ingresos por farmacéutico en el mes actual, solo “Completada”. |
+| 12 | Lectura | Clientes sin ventas en el último año. |
+| 13 | Servicio | ABM de clientes: alta con DNI único, modificación de contacto y cobertura, baja lógica. |
+| 14 | Servicio | Alta de venta “Completada” con validaciones de cliente, farmacéutico, sucursal, productos y receta; total calculado; receta actualizada. |
+| 15 | Servicio | Descuento de stock FEFO en la sucursal del farmacéutico, sin lotes vencidos; si algún ítem no alcanza, no se toca ningún lote. |
 
 14 y 15 funcionan integrados: si falla el stock, no puede quedar ni la venta ni la receta modificadas. El informe explica la estrategia (transacciones, orden de operaciones, compensación u otra) según las garantías de cada motor. Para 13–15 se muestra el estado antes y después, con al menos un rechazo por validación. [P19, p. 7]
 
@@ -93,8 +93,4 @@ Particularidades que conviene tener en cuenta al cargar y probar:
 - **Precios históricos.** V001, V002 y V004 tienen precios de ítem distintos del precio de lista actual, como permite la regla de precios. [P19E; P19I]
 - **Datos históricos que hoy no pasarían la validación.** V001 la registró F004, hoy inactivo; V014 (Completada, 05/10/2026) incluye PRD012, hoy discontinuado, y L018 es un lote vencido de ese mismo producto. La carga inicial no debe rechazar estos casos con las validaciones de alta de la consulta 14. [P19C; P19E; P19F; P19H; P19I]
 - **Droguería.** S005 solo tiene stock central (L016, L017) y F007, su director técnico, está activo pero no puede registrar ventas: debe aparecer con cero en la consulta 5. [P19B; P19C; P19F; P19, p. 5]
-- **Diferencias y vacíos** de la consigna (receta sin productos asociados, regla de 30 días frente a RC002, vencimiento de recetas, integrantes): ver [dudas y conflictos](../../wiki/dudas-y-conflictos.md#tpo-farmared-vacíos-de-la-consigna-y-de-los-datos).
-
-## Decisiones del grupo
-
-Registrarlas en el repositorio entregable, que comparte todo el grupo: motores elegidos, modelo por motor, estrategia de integridad, estrategia de 14+15 y respuestas de la cátedra a los vacíos anteriores.
+- **Diferencias y vacíos** de la consigna (receta sin productos asociados, regla de 30 días frente a RC002, vencimiento de recetas, integrantes): ver [dudas y conflictos](../dudas-y-conflictos.md#tpo-farmared-vacíos-de-la-consigna-y-de-los-datos).

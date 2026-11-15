@@ -4,7 +4,7 @@
 
 La persistencia políglota aplica a datos la idea de usar la tecnología más adecuada para cada necesidad: una aplicación puede comunicarse con varios tipos de bases en vez de imponer un único motor a todos los casos. [C01, pp. 4–5]
 
-La decisión no se reduce a “relacional o NoSQL”. Debe considerar tipo de modelo, durabilidad, disponibilidad, consistencia, escalabilidad, complejidad operativa y capacidades del equipo. Cuantos más motores se incorporan, mayor es el costo de integrar, desplegar, observar, respaldar y mantener. [C01, p. 6]
+La decisión no se reduce a “relacional o NoSQL”. La clase enumera los factores a considerar: tipo de base (relacional o NoSQL: columnar, clave-valor, grafos, documentos), durabilidad, disponibilidad, consistencia, escalabilidad y seguridad. [C01, p. 6] Complemento del agente (no consta en el material cargado): cada motor que se agrega suma costo de integración, despliegue, respaldo y mantenimiento.
 
 Para las familias NoSQL, escalabilidad y CAP, continuar en [NoSQL y CAP](15-nosql-y-cap.md); para la elección entre embebidos y referencias, en [modelado MongoDB](16-mongodb-modelado.md). Las nuevas unidades desarrollan decisiones que dependen de la aplicación y distinguen replicación de sharding. [T13, pp. 9, 21–30; T14, pp. 2–8; C02, pp. 1–2]
 
@@ -60,6 +60,8 @@ Ver los espacios del [TP 11](../../practica/tp-11/README.md), [TP 12](../../prac
 
 El TPO lleva estos criterios a un caso concreto: una red de farmacias tiene que pasar de planillas a una arquitectura con al menos dos motores NoSQL de paradigmas distintos. La elección se justifica por entidad o caso de uso según su estructura, frecuencia de escritura, necesidad de consistencia y relaciones. [P19, pp. 1, 5]
 
-La consigna da los insumos de esa justificación. Las ventas tienen ítems variables y mucho volumen de inserción. El stock por lote recibe actualizaciones concurrentes que no pueden dejarlo negativo. El catálogo se lee mucho y cambia poco, y los reportes agregan por período. [P19, p. 5] Esto se corresponde con el costo de integración que advierte C01: cada motor agregado suma despliegue, operación e integración, y como los motores NoSQL no garantizan integridad referencial, el grupo tiene que documentar cómo la resuelve. [C01, p. 6; P19, p. 6]
+La consigna da los insumos de esa justificación. Las ventas tienen ítems variables y mucho volumen de inserción. El stock por lote recibe actualizaciones concurrentes que no pueden dejarlo negativo. El catálogo se lee mucho y cambia poco, y los reportes agregan por período. [P19, p. 5] Son los mismos factores que enumera la clase: consistencia, durabilidad y escalabilidad. [C01, p. 6] Además, como los motores NoSQL no garantizan integridad referencial, el grupo tiene que documentar cómo la resuelve. [P19, p. 6]
 
-El entorno tiene que levantarse completo en GitHub Codespaces mediante devcontainer o docker-compose, con carga reproducible e idempotente. [P19, pp. 5–6] Requisitos, consultas y estado del trabajo: [espacio del TPO](../../entregas/tpo-farmared/README.md).
+El entorno tiene que levantarse completo en GitHub Codespaces mediante devcontainer o docker-compose, con carga reproducible e idempotente. [P19, pp. 5–6] Requisitos y consultas: [consigna del TPO](28-tpo-farmared.md).
+
+El grupo eligió MongoDB como sistema de registro y Redis solo para el stock por lote. Es un ejemplo de lo que cuesta integrar dos motores: no existe una transacción que los abarque, así que la venta con descuento de stock (consultas 14 y 15) se vuelve todo o nada ordenando las operaciones y compensando solo la última falla posible. Resumen de las decisiones en [entregas](../../entregas/README.md#tpo--farmared); el detalle y las alternativas evaluadas están en el informe del repositorio entregable.

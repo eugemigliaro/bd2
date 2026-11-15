@@ -25,7 +25,7 @@ Los originales se movieron sin cambiar sus bytes. Los nombres recibidos figuran 
 
 - Se generó `material/extraido/P19.txt` con `./scripts/extraer-fuentes.sh`, con sus 7 páginas. Se revisaron visualmente las páginas 5 y 6: tienen tablas y no diagramas, y la extracción las recupera completas, así que no se extrajeron figuras.
 - Se auditaron los CSV contra las relaciones y reglas de negocio. Las cantidades, referencias, totales de venta, DNI únicos y contadores de dispensas son consistentes. Las particularidades quedaron registradas en el espacio del TPO y en dudas y conflictos.
-- Se creó el [espacio del TPO](../../entregas/tpo-farmared/README.md) en `entregas/`, con requisitos, reglas, las 15 consultas, entregables, ponderación y auditoría de datos. No se diseñó ni se programó una solución.
+- Se creó el espacio del TPO en `entregas/tpo-farmared/` (el 15/11/2026 pasó a [`wiki/temas/28-tpo-farmared.md`](../../wiki/temas/28-tpo-farmared.md), como en los demás repositorios de materias), con requisitos, reglas, las 15 consultas, entregables, ponderación y auditoría de datos. No se diseñó ni se programó una solución.
 - Se actualizaron [persistencia políglota](../../wiki/temas/07-persistencia-poliglota-y-docker.md), el [glosario](../../wiki/glosario.md) (baja lógica, FEFO), [dudas y conflictos](../../wiki/dudas-y-conflictos.md), el índice de la wiki y los índices de material, práctica y entregas.
 
 ## Conflictos y vacíos

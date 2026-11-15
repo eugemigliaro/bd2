@@ -31,6 +31,7 @@ Esta es la puerta de entrada al conocimiento curado. Cada afirmación importante
 25. [Bases clave-valor y Redis: arquitectura](temas/25-clave-valor-y-redis.md)
 26. [Redis: comandos y estructuras de datos](temas/26-redis-comandos-y-estructuras.md)
 27. [Amazon DynamoDB](temas/27-dynamodb.md)
+28. [TPO FarmaRed: consigna](temas/28-tpo-farmared.md)
 
 ## Referencias rápidas
 
@@ -38,7 +39,7 @@ Esta es la puerta de entrada al conocimiento curado. Cada afirmación importante
 - [Dudas y conflictos detectados](dudas-y-conflictos.md)
 - [Preguntas de repaso](repaso/preguntas.md)
 - [Guías prácticas](../practica/README.md)
-- [TPO FarmaRed](../entregas/tpo-farmared/README.md)
+- [Entregas del grupo](../entregas/README.md)
 - [Esquema de películas](../material/figuras/P03-p1-esquema-peliculas.png)
 - [Esquema de envíos del TP 4](../material/figuras/P04-p1-esquema-envios.png)
 - [Esquemas del TP 6](../material/figuras/README.md)
@@ -90,4 +91,4 @@ Esta es la puerta de entrada al conocimiento curado. Cada afirmación importante
 | Redis: comandos por estructura, expiración, pub/sub, pipelines y Bloom | T19, P18, P18A | Curado; comandos deprecados y erratas de la solución registrados |
 | DynamoDB: claves, tipos, CLI, LSI/GSI, capacidad y pipeline | T20 | Curado; figuras recuperadas y cambios de versión del servicio registrados |
 | TP 11–13: Neo4j, Redis y DynamoDB | P15, P16, P17 | Indexados; sin resolución ni ejecución; remiten a B01 con desfase de páginas por capítulo; versiones de imagen no fijadas |
-| TPO FarmaRed: persistencia políglota con dos o más motores NoSQL | P19, P19A–P19I | Indexado y datos auditados; sin diseño ni código; vacíos de la consigna registrados |
+| TPO FarmaRed: persistencia políglota con dos o más motores NoSQL | P19, P19A–P19I | Consigna resumida en [temas/28](temas/28-tpo-farmared.md) y datos auditados. El grupo lo resolvió con MongoDB + Redis en un repositorio propio (ver [entregas](../entregas/README.md#tpo--farmared)). Las decisiones sobre los vacíos están registradas. |

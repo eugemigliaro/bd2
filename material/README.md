@@ -10,7 +10,7 @@ El [catálogo](catalogo.tsv) asigna un ID estable a cada fuente. Las citas usan 
 2. Desde la raíz, pedir `incorporá el material nuevo` o invocar `$incorporar-material`.
 3. El agente clasifica, asigna ID, preserva el original, extrae texto, actualiza la wiki y valida referencias.
 
-No copiar manualmente una fuente nueva a `extraido/`: ese contenido se regenera con `./scripts/extraer-fuentes.sh` a partir del catálogo.
+No copiar manualmente una fuente nueva a `extraido/`: ese contenido se regenera con `./scripts/extraer-fuentes.sh` a partir del catálogo. Los PDF se extraen con marcas `===== PAGINA N =====` y se citan `[ID, p. N]`; los `.docx` se extraen con pandoc y, como la conversión no conserva una paginación estable, se citan por sección: `[X01, Unidad 12]`.
 
 ## Incorporaciones y continuidad
 
@@ -21,5 +21,6 @@ No copiar manualmente una fuente nueva a `extraido/`: ese contenido se regenera 
 - [2026-10-13 — Ejercicios tipo parcial](incorporaciones/2026-10-13-ejercicios-parcial.md): P14, siete páginas y cuatro figuras.
 - [2026-11-06 — Neo4j, Redis y DynamoDB](incorporaciones/2026-11-06-neo4j-redis-dynamodb.md): diez fuentes oficiales (T17–T20, C06, P15–P18A), 161 páginas PDF y 16 figuras.
 - [2026-11-09 — TPO FarmaRed](incorporaciones/2026-11-09-tpo-farmared.md): consigna del trabajo obligatorio grupal (P19, siete páginas) y nueve datasets CSV (P19A–P19I), con auditoría de datos.
+- [2026-12-02 — Finales y apuntes externos](incorporaciones/2026-12-02-finales-y-apuntes.md): primeras tres fuentes externas (X01–X03); aparecen HBase y PostGIS, temas de la cursada 2Q 2025 que no se dictaron en 2026. Incluye la corrección del supuesto vacío de la «Clase 19» y, en su continuidad del 2026-12-04, la incorporación de X04 y del anuncio de la cátedra sobre el final.
 
 Los ID no tienen que coincidir con el número de clase o de TP. Se asignan sin reutilizar los existentes; las series con sufijos agrupan partes y recursos relacionados.

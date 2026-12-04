@@ -1,0 +1,61 @@
+FUENTE: X03
+TITULO: Final reconstruido de memoria: 1Dic2025
+ORIGINAL: material/externo/x03-final-2025-12-01.docx
+
+Final 1Dic2025
+
+Aclaración: Como me las acuerdo…
+
+1) Decidir si las siguientes afirmaciones son verdaderas o falsas, y justificarlas en este último caso. Un náufrago se encuentra desde hace varios años en una isla desierta desconectado del mundo. Llega un barco con una persona, la persona se le acerca al náufrago y le pregunta quién es el presidente.
+
+A) El náufrago está particionado del mundo.
+
+B) El náufrago responde quién era el presidente hace 4 años, el náufrago es consistente.
+
+C) El náufrago responde quién era el presidente hace 4 años, el náufrago es disponible.
+
+D) Hace 2 años le llegó una botella con una notita de quien era el presidente, el náufrago es eventualmente consistente.
+
+E) Hace 2 años le llegó una botella con una notita de quien era el presidente, el náufrago es disponible.
+
+2) Se tiene la tabla Usuarios en DynamoDB con:
+
+- Partition Key: Email.
+
+- Sorted Key: Fecha (en YYYY-MM-DD)
+
+- Atributos: Nombre y Edad
+
+Escribir las siguientes sentencias:
+
+A) Insertar el siguiente registro:
+
+(Email: juan@example.com, Fecha: 2025-01-01, Nombre: Juan Pérez, Edad: 35)
+
+B) Obtener todos los usuarios cuyo Email sea juan@example.com
+
+3) Indicar si las siguientes afirmaciones relacionadas con concurrencia en bases de datos relacionales son verdaderas o falsas.
+
+A) El esquema de control de concurrencia de un DBMS controla la interacción entre las transacciones concurrentes para evitar que se destruya la consistencia de la base de datos (algo así).
+
+B) En el esquema secuencial de transacciones, una operación puede comenzar antes de que termine la anterior.
+
+C) Un dirty read ocurre cuando una transacción lee datos modificados por otra transacción que aún no ha sido confirmada.
+
+D) El objetivo del Shared Lock es que dos transacciones puedan leer y escribir concurrentemente un mismo dato.
+
+E) En el timestamp ordering, las transacciones se ejecutan en orden inverso al valor otorgado.
+
+4) Si Neo4j parece ideal para el modelado de comunidades, ¿por qué aplicaciones como Instagram o Twitter no la usan?
+
+5) Se quiere diseñar un sistema para una empresa multinacional de logística que tiene sensores en sus camiones y containers. Cada vehículo envía aproximadamente 2.000 datos por segundo, donde los atributos son:
+
+- Ubicación por GPS
+
+- Temperatura
+
+- Algo
+
+- Algo
+
+Para este sistema, se requiere una base de datos que sea tolerante a particiones y altamente disponible, así como que pueda escalar horizontalmente. Además, se debe poder realizar consultas históricas, como por ejemplo “La temperatura promedio de cada sensor en la última semana”. Elegir una base de datos y justificar la elección.

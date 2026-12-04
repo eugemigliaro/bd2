@@ -110,3 +110,12 @@ Se revisaron visualmente todas las páginas de T17, C06, T18, T19 y T20 y las de
 - [P16-p2-peliculas-score.png](P16-p2-peliculas-score.png): diez películas con su score de IMDB para el ejercicio 6 del TP 12. [P16, p. 2]
 
 Las páginas de logos, rankings y usuarios (T18, pp. 4–5 y 10; T19, pp. 2–3) se revisaron y se describen en texto. Las del anexo C06 distintas de la p. 6 son cuadros de texto que la extracción recupera completos.
+
+## Figuras de fuentes externas
+
+Derivadas de los apuntes de un estudiante de la cursada 2Q 2025, no de material de cátedra. Se verificaron visualmente antes de describirlas en la wiki.
+
+- `X01-u12-arquitectura-hdfs.png`: NameNode, Secondary NameNode y DataNodes, con heartbeats y escritura a disco local. [X01, Unidad 12]
+- `X01-u12-arquitectura-hbase.png`: Region Servers, regiones, HMaster activo e inactivo y ZooKeeper. [X01, Unidad 12]
+- `X01-u12-escritura-hbase.png`: camino de escritura numerado: WAL, MemStore, ACK y volcado a HFile sobre un DataNode de HDFS. [X01, Unidad 12]
+- `X01-u14-tipos-geometry-ogc.png`: jerarquía de tipos geométricos del OGC; en amarillo los abstractos y en azul los instanciables. [X01, Unidad 14]

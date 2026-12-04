@@ -32,12 +32,17 @@ Esta es la puerta de entrada al conocimiento curado. Cada afirmación importante
 26. [Redis: comandos y estructuras de datos](temas/26-redis-comandos-y-estructuras.md)
 27. [Amazon DynamoDB](temas/27-dynamodb.md)
 28. [TPO FarmaRed: consigna](temas/28-tpo-farmared.md)
+29. [HBase y el ecosistema Hadoop](temas/29-hbase.md)
+30. [PostGIS: bases de datos espaciales](temas/30-postgis.md)
 
 ## Referencias rápidas
 
 - [Glosario](glosario.md)
 - [Dudas y conflictos detectados](dudas-y-conflictos.md)
 - [Preguntas de repaso](repaso/preguntas.md)
+- [Finales reconstruidos](../practica/final/README.md): consignas, temas recurrentes y forma del examen
+- [Cómo es el final y cómo encararlo](../practica/final/plan-de-estudio.md): anuncio de la cátedra, ejes, cuadro maestro, hilos transversales, cronograma y trampas
+- [Anuncio de la cátedra sobre el final](../notas/procesadas/2026-12-04-anuncio-final.md) (2026-12-04): escrito, en papel, respuestas breves, recorrido por todos los conceptos
 - [Guías prácticas](../practica/README.md)
 - [Entregas del grupo](../entregas/README.md)
 - [Esquema de películas](../material/figuras/P03-p1-esquema-peliculas.png)
@@ -57,6 +62,8 @@ Esta es la puerta de entrada al conocimiento curado. Cada afirmación importante
 - [Modelo de tabla](../material/figuras/T20-p6-modelo-tabla.png) y [tipos de datos de DynamoDB](../material/figuras/T20-p11-tipos-de-datos.png)
 - [Incorporación de Neo4j, Redis y DynamoDB](../material/incorporaciones/2026-11-06-neo4j-redis-dynamodb.md)
 - [Incorporación del TPO FarmaRed](../material/incorporaciones/2026-11-09-tpo-farmared.md)
+- [Incorporación de finales y apuntes externos](../material/incorporaciones/2026-12-02-finales-y-apuntes.md)
+- [Arquitectura de HBase](../material/figuras/X01-u12-arquitectura-hbase.png), [camino de escritura](../material/figuras/X01-u12-escritura-hbase.png), [HDFS](../material/figuras/X01-u12-arquitectura-hdfs.png) y [tipos del OGC](../material/figuras/X01-u14-tipos-geometry-ogc.png)
 
 ## Cobertura actual
 
@@ -92,3 +99,6 @@ Esta es la puerta de entrada al conocimiento curado. Cada afirmación importante
 | DynamoDB: claves, tipos, CLI, LSI/GSI, capacidad y pipeline | T20 | Curado; figuras recuperadas y cambios de versión del servicio registrados |
 | TP 11–13: Neo4j, Redis y DynamoDB | P15, P16, P17 | Indexados; sin resolución ni ejecución; remiten a B01 con desfase de páginas por capítulo; versiones de imagen no fijadas |
 | TPO FarmaRed: persistencia políglota con dos o más motores NoSQL | P19, P19A–P19I | Consigna resumida en [temas/28](temas/28-tpo-farmared.md) y datos auditados. El grupo lo resolvió con MongoDB + Redis en un repositorio propio (ver [entregas](../entregas/README.md#tpo--farmared)). Las decisiones sobre los vacíos están registradas. |
+| HBase, HDFS, regiones, ZooKeeper y versionado | X01 | **No se dictó en 2026.** Era la Unidad 12 de la cursada 2Q 2025. Curado en [temas/29](temas/29-hbase.md) como referencia, con figuras verificadas; falta la guía de comandos. Baja prioridad: aparece solo en finales de cursadas en que se dictaba. |
+| PostGIS: geometry/geography, tipos OGC e índices R-Tree sobre GiST | X01 | **No se dictó en 2026.** Era la Unidad 14 de la misma cursada. Curado en [temas/30](temas/30-postgis.md); no aparece en ningún final. Prioridad mínima. |
+| Finales: consignas, temas recurrentes y formato | X02, X03, N-2026-12-04-anuncio-final | Transcriptos en [practica/final](../practica/final/README.md). Las consignas son reconstrucciones de memoria; el formato lo fija el [anuncio de la cátedra](../notas/procesadas/2026-12-04-anuncio-final.md). Sin resolución propia todavía. |

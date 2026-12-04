@@ -69,3 +69,7 @@ P19F	catedra-recurso	TPO FarmaRed — stock por lote	material/catedra/practica/r
 P19G	catedra-recurso	TPO FarmaRed — recetas	material/catedra/practica/recursos/tpo-farmared-recetas.csv	-	2026	vigente	datasets_farmared/recetas.csv
 P19H	catedra-recurso	TPO FarmaRed — ventas	material/catedra/practica/recursos/tpo-farmared-ventas.csv	-	2026	vigente	datasets_farmared/ventas.csv
 P19I	catedra-recurso	TPO FarmaRed — detalle de ventas	material/catedra/practica/recursos/tpo-farmared-detalle-ventas.csv	-	2026	vigente	datasets_farmared/detalle_ventas.csv
+X01	externo-apuntes	Apuntes completos de la materia (cursada 2Q 2025, estudiante)	material/externo/x01-apuntes-estudiante-2q2025.docx	-	2026	vigente	BDII - Apuntes.docx
+X02	externo-examenes	Finales reconstruidos de memoria: 1Jul2025 y 1Dic2023	material/externo/x02-finales-reconstruidos-2023-2025.docx	-	2026	vigente	BDII - Finales Viejos.docx
+X03	externo-examenes	Final reconstruido de memoria: 1Dic2025	material/externo/x03-final-2025-12-01.docx	-	2026	vigente	BDII - Final 1Dic2025.docx
+X04	externo-examenes	Final reconstruido sin fecha (cursada anterior: incluye PostGIS)	material/externo/x04-final-reconstruido-sin-fecha.md	-	2026	vigente	(texto pegado por el usuario)

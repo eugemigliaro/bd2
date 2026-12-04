@@ -1,0 +1,129 @@
+FUENTE: X02
+TITULO: Finales reconstruidos de memoria: 1Jul2025 y 1Dic2023
+ORIGINAL: material/externo/x02-finales-reconstruidos-2023-2025.docx
+
+Final 1Jul2025
+
+1) Se tienen muchos usuarios en una App que usa como base de datos MySQL. ¿Qué tipo de índice se debería usar para el userID para que se pueda acceder más rápido en el login?
+
+Respuesta: Para acceder al login, lo primero que se debe hacer es verificar si el userID existe o no (lo que representa una comparación exacta, sin rangos), para lo que es ideal usar un índice hash, ya que se accede en O(1).
+
+2) Se quieren guardar archivos XML, donde ninguno está relacionado con el otro, y cada uno puede tener elementos distintos. ¿Qué taxonomía debería usarse?
+
+A) Columnar
+
+B) Clave-Valor
+
+C) Documentos
+
+D) Grafos
+
+Respuesta: Dada la estructura de un archivo XML, que tiene forma de documento, conviene utilizar una taxonomía de documentos (como MongoDB), que además provee una estructura más flexible.
+
+3) Si Neo4J es fundamental para esquematizar relaciones, ¿por qué no es usado por X, LinkedIn, Instagram, Facebook y otras redes sociales?
+
+Respuesta: Aunque Neo4j maneja relaciones de manera eficiente, si el problema principal es la escala masiva y la partición de datos (necesaria para el volumen de usuarios de Facebook o LinkedIn), su incapacidad para fragmentar subgrafos lo hace menos viable que soluciones como HBase o Cassandra, diseñadas desde el principio para la máxima escalabilidad.
+
+4) Se tiene un videojuego con un userID y un score. Se preveen 1.000.000.000 de escrituras por segundo. ¿Qué base de datos debería usarse?
+
+Respuesta: El hecho de que se acceda por el userID a un score lleva a pensar en una base de datos de taxonomía clave-valor, y la cantidad de escrituras indica que se necesita alta capacidad de performance y procesamiento, por lo que Redis es la base de datos que debería utilizarse.
+
+5) Decidir si las siguientes afirmaciones son verdaderas o falsas, y justificarlas en este último caso. Un náufrago se encuentra desde hace varios años en una isla desierta desconectado del mundo. Llega un barco con una persona, la persona se le acerca al náufrago y le pregunta quién es el presidente.
+
+A) El náufrago está particionado del mundo.
+
+B) El náufrago responde quién era el presidente hace 4 años, el náufrago es consistente.
+
+C) El náufrago responde quién era el presidente hace 4 años, el náufrago es disponible.
+
+D) Hace 2 años le llegó una botella con una notita de quien era el presidente, el náufrago es eventualmente consistente.
+
+E) Hace 2 años le llegó una botella con una notita de quien era el presidente, el náufrago es disponible.
+
+Respuesta: La primera afirmación es correcta, porque dado a una ocasión determinada quedó “desconectado” del sistema (el mundo), por lo que está particionado. Luego, al preguntársele quién era el presidente hace 4 años no es consistente, porque su dato quedó desactualizado (suponiendo mandato de 4 años). A pesar de esto, es disponible, porque puede brindar una respuesta al cliente (la persona del barco), aunque no sea el actualizado. Al llegar la botella, el sistema se convierte en eventualmente consistente, ya que se actualiza el dato de quien es el nuevo presidente. Si le continúan llegando botellas a lo largo del tiempo, el sistema es eventualmente consistente. Y por último, sigue siendo disponible, no cambia en nada.
+
+6) (Cómo se lo acuerda) Decidir si las siguientes afirmaciones son verdaderas o falsas, y justificarlas en este último caso.
+
+A) Sentinel Redis es un proveedor de configuración, le informa al usuario dónde está (no me acuerdo que era exactamente) el nodo master.
+
+B) Sentinel Redis vigila el estado de los Master Nodes y Slave Nodes
+
+C) Cuando un Master Node falla, el administrador de Redis Sentinel es el que inicia el proceso de failover.
+
+Respuesta: En este caso, las dos primeras son verdaderas y la última falsa, ya que representan las principales funcionalidades de Sentinel para Redis. Es un sistema de configuración para Redis y sus procesos son los encargados de monitorizar las instancias de Redis (maestras y réplicas) y de iniciar el proceso de conmutación por una falla en la réplica a maestra (no lo hace el administrador, lo hace el proceso automáticamente).
+
+Final 1Dic2023
+
+1) Decidir si las siguientes afirmaciones son verdaderas o falsas, y justificarlas en este último caso. Un náufrago se encuentra desde hace varios años en una isla desierta desconectado del mundo. Llega un barco con una persona, la persona se le acerca al náufrago y le pregunta quién es el presidente.
+
+A) El náufrago está particionado del mundo.
+
+B) El náufrago responde quién era el presidente hace 4 años, el náufrago es consistente.
+
+C) El náufrago responde quién era el presidente hace 4 años, el náufrago es disponible.
+
+D) Hace 2 años le llegó una botella con una notita de quién era el presidente, el náufrago es eventualmente consistente.
+
+E) Hace 2 años le llegó una botella con una notita de quien era el presidente, el náufrago es disponible.
+
+Respuesta: La primera afirmación es correcta, porque dado a una ocasión determinada quedó “desconectado” del sistema (el mundo), por lo que está particionado. Luego, al preguntársele quién era el presidente hace 4 años no es consistente, porque su dato quedó desactualizado (suponiendo mandato de 4 años). A pesar de esto, es disponible, porque puede brindar una respuesta al cliente (la persona del barco), aunque no sea el actualizado. Al llegar la botella, el sistema se convierte en eventualmente consistente, ya que se actualiza el dato de quien es el nuevo presidente. Si le continúan llegando botellas a lo largo del tiempo, el sistema es eventualmente consistente. Y por último, sigue siendo disponible, no cambia en nada.
+
+2) Seleccionar la opción correcta. ¿Qué base de datos da el versionado de sus datos?
+
+A) Cassandra y Mongodb
+
+B) Mongo
+
+C) Hbase
+
+D) Neo4j
+
+E) Ninguna de las anteriores
+
+Respuesta: La base de datos que tolera versionado en sus datos es HBase, ya que cada fila puede guardar múltiples versiones del mismo valor asociadas a una marca de tiempo. Esta es una de las funcionalidades que tolera HBase, además de compresión transparente y recolección de basura.
+
+3) Decidir si las siguientes afirmaciones son verdaderas o falsas, y justificarlas en este último caso.
+
+A) Una vista materializada de PostgreSQL, brinda performance en comparación a su sentencia de select con el que fue creado.
+
+B) Una vista materializada de PostgreSQL, no brinda performance en comparación a su sentencia de select con el que fue creado.
+
+C) Una vista materializada de PostgreSQL tiene sus datos puestos en disco y los busca en cada select.
+
+D) Una vista materializada de PostgreSQL cuando se realiza un select va a buscar los datos a su tabla de la que fue creada originalmente.
+
+Respuesta: Las verdaderas son la A) y la C), ya que justamente la idea de la vista materializada es brindar performance al tener los datos ya persistidos en el disco, y no tener que buscarlos a partir de las tablas originales como sí sucede en las vistas.
+
+4) Seleccionar la opción correcta. ¿Cuál es la sentencia para crear la siguiente tabla “formas”? (no importa exactamente el nombre de las column family es anecdótico, mientras que las respuestas se adapten a esos nombres)
+
++:-----:+:----:+:---------------------------------------:+:----------------------:+
+| -     | Key  | Coulmn Family                           | Coulmn Family          |
+|       |      | “colores”                               | “figura”               |
++-------+------+-----------------------------------------+------------------------+
+| Row 1 | 1    | “Verde”                                 | “Triángulo”            |
+|       |      | “Rojo”                                  |                        |
++-------+------+-----------------------------------------+------------------------+
+| Row 2 | 2    | algoalgo                                | “Cuadrado”             |
+|       |      |                                         |                        |
+|       |      | (no importa mucho lo que había adentro) |                        |
++-------+------+-----------------------------------------+------------------------+
+
+A) Create ‘formas’, ‘colores’, ‘figura’
+
+B) Create ‘formas’, ‘colores’
+
+C) Create ‘formas’, ‘key’, ‘colores’, ‘figura’
+
+D) Create ‘formas’, ‘key’, ‘colores’
+
+Respuesta: Como la tabla habla de clave y familia de columnas, supongo que es una base de datos columnar, específicamente HBase. La sintaxis básica para crear una tabla requiere especificar el nombre de la tabla seguido de los nombres de todas las familias de columnas que se desea incluir. La clave de fila (Key) es un componente implícito de la estructura de la tabla y no se declara como un argumento separado en el comando create. Por lo tanto, la sintaxis correcta es la A).
+
+5) (Cómo se lo acuerda) Decidir si las siguientes afirmaciones son verdaderas o falsas, y justificarlas en este último caso.
+
+A) Sentinel Redis es un proveedor de configuración, le informa al usuario dónde está (no me acuerdo que era exactamente) el nodo master.
+
+B) Sentinel Redis vigila el estado de los Master Nodes y Slave Nodes
+
+C) Cuando un Master Node falla, el administrador de Redis Sentinel es el que inicia el proceso de failover.
+
+Respuesta: En este caso, las dos primeras son verdaderas y la última falsa, ya que representan las principales funcionalidades de Sentinel para Redis. Es un sistema de configuración para Redis y sus procesos son los encargados de monitorizar las instancias de Redis (maestras y réplicas) y de iniciar el proceso de conmutación por una falla en la réplica a maestra (no lo hace el administrador, lo hace el proceso automáticamente).

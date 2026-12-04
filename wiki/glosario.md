@@ -152,3 +152,24 @@ Ver [modelado/CQL](temas/20-cassandra-modelado-y-cql.md), [almacenamiento/Bloom]
 | Sort key (range key) | Atributo opcional de la clave que ordena ítems con igual partition key y habilita consultas por rango. | [T20, pp. 6, 10, 14] |
 
 Ver [Neo4j](temas/23-neo4j-grafos-y-cypher.md), [Redis](temas/25-clave-valor-y-redis.md) y [DynamoDB](temas/27-dynamodb.md).
+
+## HBase y PostGIS (fuente externa)
+
+Términos tomados de los apuntes de un estudiante de la cursada 2Q 2025, sin clase oficial que los respalde en este repositorio. Ver [HBase](temas/29-hbase.md) y [PostGIS](temas/30-postgis.md).
+
+| Término | Definición breve | Fuente |
+|---|---|---|
+| Bounding box | Rectángulo mínimo que envuelve una geometría; el índice espacial lo usa para descartar rápido antes de verificar la geometría exacta. | [X01, Unidad 14] |
+| DataNode | Nodo de HDFS que almacena los bloques en disco local y los sirve al cliente. | [X01, Unidad 12] |
+| Familia de columnas | Grupo de columnas que se almacenan juntas físicamente; se declara al crear la tabla. | [X01, Unidad 12] |
+| GiST | *Generalized Search Tree*: infraestructura de índices extensibles de PostgreSQL sobre la que PostGIS implementa R-Tree. | [X01, Unidad 14] |
+| HFile | Archivo inmutable en HDFS donde el MemStore vuelca las filas como *KeyValue* ordenados. | [X01, Unidad 12] |
+| HMaster | Plano de control de HBase: asigna regiones a Region Servers; hay uno activo y otros en espera. | [X01, Unidad 12] |
+| MemStore | Buffer ordenado en RAM donde se acumulan las últimas escrituras de una región. | [X01, Unidad 12] |
+| NameNode | Nodo maestro de HDFS: mantiene el *namespace* y la ubicación de cada bloque, sin guardar los datos. | [X01, Unidad 12] |
+| Región | Rango continuo de claves de fila de una tabla de HBase, alojado en un Region Server. | [X01, Unidad 12] |
+| Tabla esparcida (*sparse*) | Tabla donde cada fila puede tener un conjunto distinto de columnas, que aparecen sin declararse. | [X01, Unidad 12] |
+| Versionado | Capacidad de una celda de guardar varias versiones del mismo valor con marca de tiempo. | [X01, Unidad 12] |
+| ZooKeeper | Servicio de coordinación distribuida: registra qué servidores están vivos, quién es el HMaster activo y notifica fallas. | [X01, Unidad 12] |
+| `geography` | Tipo espacial sobre coordenadas esféricas del elipsoide terrestre. | [X01, Unidad 14] |
+| `geometry` | Tipo espacial sobre un plano cartesiano; las operaciones devuelven resultados en las unidades del SRS. | [X01, Unidad 14] |

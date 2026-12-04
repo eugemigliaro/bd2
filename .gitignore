@@ -19,3 +19,6 @@ material/extraido/B[0-9]*.txt
 
 # Repositorio del TPO: tiene su propio git y remoto
 entregas/TPO-BD2/
+
+# Diagnósticos de simulacros: respuestas personales, no se publican
+practica/final/diagnostico-*.md

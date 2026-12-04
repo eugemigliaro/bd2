@@ -1,5 +1,7 @@
 # Finales
 
+> **El final es el martes 15 de diciembre de 2026.** El cronograma de preparación, día por día, está en [plan-de-estudio.md](plan-de-estudio.md).
+>
 > **Lo que dijo la cátedra (2026-12-04).** El final es **escrito, en papel y más corto que los parciales**, con preguntas de **respuestas breves** que evalúan ideas conceptuales claras y la capacidad de **relacionar los temas** vistos; **no hay queries largas ni complejas** y **hace un recorrido por todos los conceptos vistos**. Transcripción completa en [N-2026-12-04-anuncio-final](../../notas/procesadas/2026-12-04-anuncio-final.md). Es la fuente oficial y prevalece sobre lo inferido de los finales viejos.
 
 - Fuentes: [X02](../../material/externo/x02-finales-reconstruidos-2023-2025.docx) (finales del 1Jul2025 y del 1Dic2023), [X03](../../material/externo/x03-final-2025-12-01.docx) (final del 1Dic2025) y [X04](../../material/externo/x04-final-reconstruido-sin-fecha.md) (sin fecha, de una cursada anterior).

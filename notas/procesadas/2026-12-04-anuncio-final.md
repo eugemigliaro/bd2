@@ -1,7 +1,7 @@
 # Anuncio de la cátedra sobre el final
 
 - Fecha: 2026-12-04
-- Clase/unidad relacionada: final de la cursada 2026
+- Clase/unidad relacionada: final de la cursada 2026, que se rinde el **martes 15/12/2026**
 - Docente: cátedra (anuncio del curso, sin firma visible)
 
 ## Procedencia

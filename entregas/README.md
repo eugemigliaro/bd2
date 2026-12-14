@@ -49,3 +49,7 @@ El detalle y su justificación están en el informe (secciones 1, 2 y 6). En res
 Al 15/11/2026: listo para entregar. En `main` están las 15 consultas, la carga idempotente con validación de reglas de negocio, las pruebas de consistencia (`python -m farmared.pruebas`) y el informe en Markdown y PDF. Todo se probó desde cero en un clon limpio.
 
 Pendiente: probarlo en un Codespace real y que el grupo revise el informe.
+
+### Preparación para la defensa
+
+[`defensa-tpo-video/`](defensa-tpo-video/) tiene un video narrado de unos 26 minutos, hecho con Manim, que recorre el diseño y la implementación y justifica cada decisión frente a sus alternativas. Termina con un repaso de preguntas probables. Es material de estudio personal, no parte de la entrega. El código fuente está versionado; el mp4 y los subtítulos se regeneran con `python3 construir.py` (ver su README).
